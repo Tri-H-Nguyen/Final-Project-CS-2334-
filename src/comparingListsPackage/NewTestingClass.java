@@ -69,9 +69,33 @@ public class NewTestingClass {
 		//Random Getter Test for 100 random indexes
 		randomGetterTest(c, d, size);
 		if (!warmingUp) {
-			System.out.println();
+			System.out.println("Initializing Characters ArrayList and Linked List of size " + size + ": ");
 		}
-						
+		//MINE
+		NewArrayList<String> e = new NewArrayList<>();
+		NewLinkedList<String> f = new NewLinkedList<>();
+		printResults("Initializing", addStringAtIndex(e, -1, size), addStringAtIndex(f, 0, size));
+		
+		//Traversal
+		printResults("Traversal (" + size + ")", traverse(e, TRIALS_NUM), traverse(f, TRIALS_NUM));
+				
+		//Add at Index 0
+		printResults("Add at Index 0", addStringAtIndex(e, 0, TRIALS_NUM), addStringAtIndex(f, 0, TRIALS_NUM));
+				
+		//Add in Middle
+		printResults("Add in Middle", addStringAtIndex(e, e.size() / 2, TRIALS_NUM), addStringAtIndex(f, f.size() / 2, TRIALS_NUM));
+				
+		//Add at End
+		printResults("Add at End", addStringAtIndex(e, -1, TRIALS_NUM), addStringAtIndex(f, -1, TRIALS_NUM));
+				
+		//Tests Remove at Index 0, Middle, and at End
+		TestingRemove(e, f);
+		
+		//Random Getter Test for 100 random indexes
+		randomGetterTest(e, f, size);
+		if (!warmingUp) {
+			System.out.println();
+		}				
 
 	}
 	
@@ -152,7 +176,30 @@ public class NewTestingClass {
 		}
 		return totalNS;
 	}
-	
+	public static long addStringAtIndex(NewList<String> list, int index, int trials) {
+		long totalNS = 0;
+		long start;
+		char fund = 'a';
+		if (index < 0) {
+			
+			for (int i = trials - 1; i >= 0; i--) {
+				start = System.nanoTime();
+				list.add("emordilap");
+				totalNS += System.nanoTime() - start;
+			}
+		} else {
+			for (int i = 0; i < trials; i++) {
+				start = System.nanoTime();
+				list.add("palindrome");
+				totalNS += System.nanoTime() - start;
+			}
+		}
+		//System.out.println(list);
+		if (trials == TRIALS_NUM) {
+			totalNS /= trials;
+		}
+		return totalNS;
+	}
 	/**
 	 * Deletes value at the index in a list. Repeats for trials number of times.
 	 * @param index
