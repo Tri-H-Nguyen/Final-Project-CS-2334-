@@ -3,10 +3,12 @@ package comparingListsPackage;
 public class NewLinkedList<T> implements NewList<T>{
 	
 	private NewNode<T> nodeHead;
+	private NewNode<T> nodeTail;
 	private int size;
 	
 	public NewLinkedList() {
 		nodeHead = new NewNode<T>();
+		nodeTail = nodeHead;
 		size = 0;
 	}
 
@@ -27,18 +29,23 @@ public class NewLinkedList<T> implements NewList<T>{
 		NewNode<T> temp = nodeHead;
 		if (size == 0) {
 			nodeHead.setData(t);
-		}
-		else if (index == 0) {
-			nodeHead = new NewNode<T>(t, temp);
-			size++;
-			return;
-		}
-		else {
+		} else if (index == 0) {
+			NewNode<T> temp2 = new NewNode<>(t);
+			temp.setPrevNode(temp2);
+			temp2.setNextNode(temp);
+			nodeHead = temp2;
+		} else if (index == size) {
+			temp = nodeTail;
+			temp.addNewNode(t);
+			nodeTail = temp.getNextNode();	
+		} else {
+			temp = nodeHead;
 			for (int i = 0; i < index - 1; i++) {
 			temp = temp.getNextNode();
 			}
 			if (index == size) {
 				temp.addNewNode(t);
+				
 			}
 			else {
 				temp.insertNode(t);
@@ -50,30 +57,92 @@ public class NewLinkedList<T> implements NewList<T>{
 	
 	public void remove(int index) {
 		NewNode<T> temp = nodeHead;
-		if (index == 0) {
-			nodeHead = nodeHead.getNextNode();
-		} else {
-			for(int i = 1; i < index; i++) {
-				temp = temp.getNextNode();
+		if (size == 1) {
+			nodeHead = new NewNode<T>();
+			nodeTail = nodeHead;
+			size = 0;
+			return;
+		}
+		if (index <= size / 2) {
+			if (index == 0) {
+				nodeHead = nodeHead.getNextNode();
+			} else {
+				for(int i = 1; i < index; i++) {
+					temp = temp.getNextNode();
+				}
+				temp.getNextNode().getNextNode().setPrevNode(temp);
+				temp.setNextNode(temp.getNextNode().getNextNode());
 			}
-			temp.setNextNode(temp.getNextNode().getNextNode());
+		} else {
+			temp = nodeTail;
+			if (index == size) {
+				temp.getPrevNode().setNextNode(null);
+				nodeTail = temp.getPrevNode();
+			} else {
+				for(int i = size - 2; i > index; i--) {
+					temp = temp.getPrevNode();
+				}
+				temp.getPrevNode().getPrevNode().setNextNode(temp);
+				temp.setPrevNode(temp.getPrevNode().getPrevNode());
+			}
 		}
 		size--;
 	}
 	
 	public void traverse() {
 		NewNode<T> temp = nodeHead;
-		while(temp != null) {
+		while(temp.getNextNode() != null) {
 			temp = temp.getNextNode();
 		}
+		nodeTail = temp;
 	}
 	
 	public int size() {
 		return size;
 	}
 	
+	public NewNode<T> getNodeHead() {
+		return nodeHead;
+	}
+	
+	public NewNode<T> getNodeTail() {
+		return nodeTail;
+	}
+	
 	public String toString() {
+		if (nodeHead == null) {
+			return "[]";
+		}
 		return "[" + nodeHead.toString().substring(0, nodeHead.toString().length() - 5).replace(" ", ", ") + "]";
+	}
+	
+	//Testing LinkedList add and remove by tail.
+	public static void main(String[] args) {
+		NewLinkedList<Integer> a = new NewLinkedList<>();
+		for (int i = 0; i < 10; i++) {
+			a.add(0, i);
+			System.out.println(a);
+		}
+		
+		for (int i = 0; i < 15; i++) {
+			a.add(i);
+			System.out.println(a + " " + a.getNodeTail());
+		}
+		
+		for (int i = 0; i < 25; i++) {
+			a.remove(a.size());
+			System.out.println(a + " " + a.getNodeTail());
+		}
+		
+		for (int i = 0; i < 10; i++) {
+			a.add(i);
+			System.out.println(a + " " + a.getNodeTail());
+		}
+		
+		for (int i = 0; i < 10; i++) {
+			a.add(5, i);
+			System.out.println(a + " " + a.getNodeTail());
+		}
 	}
 }
 

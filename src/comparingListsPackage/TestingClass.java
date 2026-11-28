@@ -34,14 +34,8 @@ public class TestingClass {
 		//Add at End
 		printResults("Add at End", addIntAtIndex(a, -1, TRIALS_NUM), addIntAtIndex(b, -1, TRIALS_NUM));
 		
-		//Remove at Index 0
-		printResults("Remove at Index 0", removeAtIndex(a, 0, TRIALS_NUM), removeAtIndex(b, 0, TRIALS_NUM));
-		
-		//Remove in Middle
-		printResults("Remove in Middle", removeAtIndex(a, a.size() / 2, TRIALS_NUM), removeAtIndex(b, b.size() / 2, TRIALS_NUM));
-
-		//Remove at End
-		printResults("Remove at End", removeAtIndex(a, -1, TRIALS_NUM), removeAtIndex(b, -1, TRIALS_NUM));
+		//Tests Remove at Index 0, Middle, and at End
+		TestingRemove(a, b);
 		
 		//Random Getter Test for 100 random indexes
 		randomGetterTest(a, b, size);
@@ -71,20 +65,15 @@ public class TestingClass {
 		//Add at End
 		printResults("Add at End", addDoubleAtIndex(c, -1, TRIALS_NUM), addDoubleAtIndex(d, -1, TRIALS_NUM));
 		
-		//Remove at Index 0
-		printResults("Remove at Index 0", removeAtIndex(c, 0, TRIALS_NUM), removeAtIndex(d, 0, TRIALS_NUM));
-		
-		//Remove in Middle
-		printResults("Remove in Middle", removeAtIndex(c, c.size() / 2, TRIALS_NUM), removeAtIndex(d, d.size() / 2, TRIALS_NUM));
-
-		//Remove at End
-		printResults("Remove at End", removeAtIndex(c, -1, TRIALS_NUM), removeAtIndex(d, -1, TRIALS_NUM));
+		//Tests Remove at Index 0, Middle, and at End
+		TestingRemove(c, d);
 		
 		//Random Getter Test for 100 random indexes
 		randomGetterTest(c, d, size);
 		if (!warmingUp) {
-			System.out.println("Initializing Characters ArrayList and Linked List of size " + size + ": ");
+			System.out.println("\nInitializing Strings ArrayList and Linked List of size " + size + ": ");
 		}
+		
 		//MINE
 		ArrayList<String> e = new ArrayList<>();
 		LinkedList<String> f = new LinkedList<>();
@@ -111,6 +100,8 @@ public class TestingClass {
 			System.out.println();
 		}				
 	}
+	
+	//Compares the removal of entries from the custom ArrayList and custom LinkedList.
 	public static void TestingRemove(ArrayList<?> a, LinkedList<?> b) {
 		//Remove at Index 0
 		printResults("Remove at Index 0", removeAtIndex(a, 0, TRIALS_NUM), removeAtIndex(b, 0, TRIALS_NUM));
@@ -120,7 +111,6 @@ public class TestingClass {
 
 		//Remove at End
 		printResults("Remove at End", removeAtIndex(a, -1, TRIALS_NUM), removeAtIndex(b, -1, TRIALS_NUM));
-				
 	}
 	
 	/**
@@ -186,10 +176,18 @@ public class TestingClass {
 		}
 		return totalNS;
 	}
+	
+	/**
+	 * Adds 'trials' amount of Strings to 'list' at the index 'index'.
+	 * If 'index' is a negative number, add 'trials' amount of integers to the end of 'list'.
+	 * @param list
+	 * @param index
+	 * @param trials
+	 * @return
+	 */
 	public static long addStringAtIndex(List<String> list, int index, int trials) {
 		long totalNS = 0;
 		long start;
-		char fund = 'a';
 		if (index < 0) {
 			
 			for (int i = trials - 1; i >= 0; i--) {
@@ -210,6 +208,7 @@ public class TestingClass {
 		}
 		return totalNS;
 	}
+	
 	/**
 	 * Deletes value at the index in a list. Repeats for trials number of times.
 	 * @param index

@@ -15,7 +15,7 @@ public class NewTestingClass {
 		
 		//Initialization
 		if (!warmingUp) {
-			System.out.println("Initializing Integer ArrayList and Linked List of size " + size + ": ");
+			System.out.println("Initializing Integer ArrayList and LinkedList of size " + size + ": ");
 		}
 		printResults("Initializing", addIntAtIndex(a, -1, size), addIntAtIndex(b, 0, size));
 		
@@ -47,7 +47,7 @@ public class NewTestingClass {
 				
 		//Initializing
 		if (!warmingUp) {
-			System.out.println("Initializing Doubles ArrayList and Linked List of size " + size + ": ");
+			System.out.println("Initializing Doubles ArrayList and LinkedList of size " + size + ": ");
 		}
 		printResults("Initializing", addDoubleAtIndex(c, -1, size), addDoubleAtIndex(d, 0, size));
 				
@@ -69,8 +69,9 @@ public class NewTestingClass {
 		//Random Getter Test for 100 random indexes
 		randomGetterTest(c, d, size);
 		if (!warmingUp) {
-			System.out.println("Initializing Characters ArrayList and Linked List of size " + size + ": ");
+			System.out.println("\nInitializing Strings ArrayList and LinkedList of size " + size + ": ");
 		}
+		
 		//MINE
 		NewArrayList<String> e = new NewArrayList<>();
 		NewLinkedList<String> f = new NewLinkedList<>();
@@ -95,7 +96,7 @@ public class NewTestingClass {
 		randomGetterTest(e, f, size);
 		if (!warmingUp) {
 			System.out.println();
-		}				
+		}
 
 	}
 	
@@ -176,10 +177,18 @@ public class NewTestingClass {
 		}
 		return totalNS;
 	}
+	
+	/**
+	 * Adds 'trials' amount of Strings to 'list' at the index 'index'.
+	 * If 'index' is a negative number, add 'trials' amount of integers to the end of 'list'.
+	 * @param list
+	 * @param index
+	 * @param trials
+	 * @return
+	 */
 	public static long addStringAtIndex(NewList<String> list, int index, int trials) {
 		long totalNS = 0;
 		long start;
-		char fund = 'a';
 		if (index < 0) {
 			
 			for (int i = trials - 1; i >= 0; i--) {
@@ -200,6 +209,7 @@ public class NewTestingClass {
 		}
 		return totalNS;
 	}
+	
 	/**
 	 * Deletes value at the index in a list. Repeats for trials number of times.
 	 * @param index
