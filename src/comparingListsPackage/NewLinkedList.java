@@ -12,10 +12,21 @@ public class NewLinkedList<T> implements NewList<T>{
 		size = 0;
 	}
 
+	/**
+	 * Gets the value at the index. Traversal starts at either the head or tail depending on which is closer.
+	 */
 	public T get(int index) {
-		NewNode<T> test = nodeHead;
-		for (int i = 0; i < index; i++) {
-			test = test.getNextNode();
+		NewNode<T> test = null;
+		if (index <= size / 2) {
+			test = nodeHead;
+			for (int i = 0; i < index; i++) {
+				test = test.getNextNode();
+			}
+		} else {
+			test = nodeTail;
+			for (int i = size - 1; i > index; i--) {
+				test = test.getPrevNode();
+			}
 		}
 		return test.getData();
 	}
@@ -24,7 +35,9 @@ public class NewLinkedList<T> implements NewList<T>{
 		add(size, t);
 	}
 	
-	//Have code check index for exception
+	/**
+	 * Adds the value to the given index. Traversal starts at the head.
+	 */
 	public void add(int index, T t) {
 		NewNode<T> temp = nodeHead;
 		if (size == 0) {
@@ -34,6 +47,9 @@ public class NewLinkedList<T> implements NewList<T>{
 			temp.setPrevNode(temp2);
 			temp2.setNextNode(temp);
 			nodeHead = temp2;
+			if (size == 1) {
+				traverse();
+			}
 		} else if (index == size) {
 			temp = nodeTail;
 			temp.addNewNode(t);
@@ -55,6 +71,9 @@ public class NewLinkedList<T> implements NewList<T>{
 		
 	}
 	
+	/**
+	 * Removes the given index and bridges the gaps between nodes. Traversal starts at the head or tail based on which is closer.
+	 */
 	public void remove(int index) {
 		NewNode<T> temp = nodeHead;
 		if (size == 1) {
@@ -121,8 +140,10 @@ public class NewLinkedList<T> implements NewList<T>{
 		NewLinkedList<Integer> a = new NewLinkedList<>();
 		for (int i = 0; i < 10; i++) {
 			a.add(0, i);
-			System.out.println(a);
+			System.out.println(a + " " + a.getNodeTail());
 		}
+		
+		System.out.println(a.get(8));
 		
 		for (int i = 0; i < 15; i++) {
 			a.add(i);
