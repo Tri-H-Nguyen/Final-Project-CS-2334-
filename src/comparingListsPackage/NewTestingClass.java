@@ -199,7 +199,7 @@ public class NewTestingClass {
 		} else {
 			for (int i = 0; i < trials; i++) {
 				start = System.nanoTime();
-				list.add("palindrome");
+				list.add(index, "palindrome");
 				totalNS += System.nanoTime() - start;
 			}
 		}
@@ -249,7 +249,7 @@ public class NewTestingClass {
 		
 		for (int i = 0; i < 4; i++) {
 			randomNumSet = fetchRandomNumSet(size, i);
-			printResults("Random get (%" + (25 * i) + " to %" + (25 * (i + 1) + ")"),
+			printResults("Random get (" + (25 * i) + "% to " + (25 * (i + 1) + "%)"),
 					randomGet(array, randomNumSet), randomGet(linked, randomNumSet));
 		}
 	}
